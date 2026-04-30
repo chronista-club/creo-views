@@ -1,0 +1,50 @@
+{
+  "name": "creo-views",
+  "version": "0.1.0",
+  "description": "Creo ecosystem の content viewers — Markdown / Mermaid / (future) image / pdf / kdl / json / csv",
+  "type": "module",
+  "exports": {
+    "./md": {
+      "types": "./dist/md/index.d.ts",
+      "import": "./dist/md/index.js"
+    },
+    "./mermaid": {
+      "types": "./dist/mermaid/index.d.ts",
+      "import": "./dist/mermaid/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "src", "README.md"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chronista-club/creo-views.git"
+  },
+  "homepage": "https://github.com/chronista-club/creo-views#readme",
+  "bugs": {
+    "url": "https://github.com/chronista-club/creo-views/issues"
+  },
+  "keywords": [
+    "creo",
+    "creo-views",
+    "markdown",
+    "mermaid",
+    "viewer",
+    "renderer",
+    "mdast",
+    "wasm"
+  ],
+  "license": "Apache-2.0",
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build:wasm:md": "wasm-pack build crates/creo-md-wasm --target web --out-dir ../../dist/wasm/md",
+    "build:ts": "tsc -p tsconfig.json",
+    "build": "bun run build:wasm:md && bun run build:ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "gen:types": "cargo test -p creo-md && cargo test -p creo-mermaid"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0"
+  }
+}

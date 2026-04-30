@@ -1,0 +1,17 @@
+[package]
+name = "creo-md-wasm"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "creo-views: Markdown WASM bindings — browser から creo-md を呼ぶ"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+creo-md = { path = "../creo-md" }
+wasm-bindgen = { workspace = true }
+serde-wasm-bindgen = { workspace = true }
+serde_json = { workspace = true }

@@ -1,0 +1,28 @@
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+authors = ["Chronista Club"]
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/chronista-club/creo-views"
+
+[workspace.dependencies]
+# Markdown parser (wooorm/markdown-rs)
+markdown = "1"
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# TypeScript type generation
+ts-rs = { version = "12", features = ["serde-compat"] }
+
+# WASM bindings
+wasm-bindgen = "0.2"
+serde-wasm-bindgen = "0.6"
+
+# Test
+pretty_assertions = "1"

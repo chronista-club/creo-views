@@ -1,0 +1,19 @@
+[package]
+name = "creo-mermaid"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "creo-views: Mermaid diagram parser + layout (Phase 1: flowchart のみ)"
+
+[lib]
+name = "creo_mermaid"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+ts-rs = { workspace = true }
+
+[dev-dependencies]
+pretty_assertions = { workspace = true }
