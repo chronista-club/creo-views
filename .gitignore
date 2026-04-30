@@ -7,8 +7,10 @@ node_modules/
 dist/
 *.log
 
-# WASM artifacts
+# WASM artifacts (built by wasm-pack into src/{md,mermaid}/wasm/)
 crates/*/pkg/
+src/md/wasm/
+src/mermaid/wasm/
 
 # OS
 .DS_Store

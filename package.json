@@ -38,9 +38,10 @@
     "access": "public"
   },
   "scripts": {
-    "build:wasm:md": "wasm-pack build crates/creo-md-wasm --target web --out-dir ../../dist/wasm/md",
+    "build:wasm:md": "wasm-pack build crates/creo-md-wasm --target web --out-dir ../../src/md/wasm",
     "build:ts": "tsc -p tsconfig.json",
-    "build": "bun run build:wasm:md && bun run build:ts",
+    "build:copy:wasm": "mkdir -p dist/md && cp -r src/md/wasm dist/md/",
+    "build": "bun run build:wasm:md && bun run build:ts && bun run build:copy:wasm",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "gen:types": "cargo test -p creo-md && cargo test -p creo-mermaid"
   },
